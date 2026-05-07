@@ -1,0 +1,20 @@
+screening:
+  iv_rank:
+    min: 40
+    ideal_min: 60
+  delta:
+    max: -0.05
+    ideal_range: [-0.20, -0.10]
+  dte:
+    min: 30
+    max: 50
+    ideal_range: [35, 45]
+  premium_yield_pct:
+    min: 0.5
+    ideal_min: 1.0
+
+exit_rules:
+  profit_target_pct: 50
+  stop_loss_pct: 150
+  roll_at_dte: 21
+  close_at_dte: 7

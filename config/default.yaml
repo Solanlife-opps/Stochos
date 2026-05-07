@@ -1,0 +1,173 @@
+screening:
+  iv_rank:
+    min: 30
+    ideal_min: 50
+    weight: 0.30
+  delta:
+    max: -0.10
+    ideal_range: [-0.30, -0.15]
+    weight: 0.20
+  premium_yield_pct:
+    min: 0.5
+    ideal_min: 1.5
+    weight: 0.25
+  dte:
+    min: 20
+    max: 50
+    ideal_range: [30, 45]
+    weight: 0.10
+  liquidity:
+    min_open_interest: 50
+    min_volume: 10
+    max_bid_ask_spread_pct: 15.0
+    weight: 0.15
+
+watchlists:
+  us:
+    # AI & Machine Learning
+    - NVDA
+    - AMD
+    - MSFT
+    - GOOGL
+    - META
+    - PLTR
+    - SNOW
+    - SMCI
+    - AVGO
+    # Big Tech
+    - AAPL
+    - AMZN
+    - TSLA
+    - CRM
+    - NFLX
+    - ORCL
+    - ADBE
+    - UBER
+    # Semiconductors
+    - ARM
+    - MRVL
+    - QCOM
+    - MU
+    - TSM
+    - INTC
+    # Space & Defense
+    - RKLB
+    - LMT
+    - RTX
+    - LUNR
+    - ASTS
+    # Biotech / Robotics
+    - ISRG
+    - IONQ
+    # Consumer
+    - CL
+    # ETFs
+    - SPY
+    - QQQ
+    - IWM
+  nse:
+    - RELIANCE
+    - TCS
+    - INFY
+    - HDFCBANK
+    - ICICIBANK
+    - SBIN
+    - BHARTIARTL
+    - ITC
+    - NIFTY
+    - BANKNIFTY
+
+crypto:
+  categories:
+    - name: "Blue Chip — High Revenue & Users"
+      description: "Highest daily active users and protocol revenue. Battle-tested, most reliable for consistent returns."
+      coins:
+        - ticker: BTC-USD
+          dau: "1M+"
+          revenue: "$30M+/day in miner fees"
+          note: "Digital gold — largest, most liquid crypto"
+        - ticker: ETH-USD
+          dau: "400K+"
+          revenue: "$5-15M/day in gas fees"
+          note: "Largest smart contract platform, hosts most DeFi"
+        - ticker: SOL-USD
+          dau: "2M+"
+          revenue: "$2-5M/day in fees"
+          note: "Fastest growing L1, highest DAU of any chain"
+        - ticker: BNB-USD
+          dau: "1M+"
+          revenue: "$1-3M/day in fees"
+          note: "Binance ecosystem, huge retail user base"
+
+    - name: "Growth — Rising Adoption"
+      description: "Fast-growing daily users and revenue. Higher upside but more volatile."
+      coins:
+        - ticker: SUI20947-USD
+          dau: "800K+"
+          revenue: "$500K-1M/day"
+          note: "Fastest growing new L1, Move language"
+        - ticker: ARB11841-USD
+          dau: "300K+"
+          revenue: "$200-500K/day"
+          note: "Leading Ethereum L2, cheapest ETH transactions"
+        - ticker: OP-USD
+          dau: "200K+"
+          revenue: "$100-300K/day"
+          note: "Ethereum L2, powers Coinbase's Base chain"
+        - ticker: NEAR-USD
+          dau: "500K+"
+          revenue: "$100-300K/day"
+          note: "User-friendly L1, strong AI narrative"
+        - ticker: AVAX-USD
+          dau: "100K+"
+          revenue: "$200-500K/day"
+          note: "Subnet architecture, institutional focus"
+
+    - name: "Infrastructure — Picks & Shovels"
+      description: "Essential crypto infrastructure. Revenue comes from being used by other projects."
+      coins:
+        - ticker: LINK-USD
+          dau: "N/A (B2B)"
+          revenue: "$1-2M/day in oracle fees"
+          note: "Dominant oracle network — powers DeFi price feeds"
+        - ticker: MATIC-USD
+          dau: "300K+"
+          revenue: "$100-300K/day"
+          note: "Polygon scaling, used by major brands (Starbucks, Nike)"
+
+    - name: "Speculative — High Risk, High Reward"
+      description: "Lower daily users or revenue relative to market cap. Traded mostly on hype and momentum."
+      coins:
+        - ticker: XRP-USD
+          dau: "50K+"
+          revenue: "Minimal fees"
+          note: "Cross-border payments focus, legal clarity after SEC case"
+        - ticker: DOGE-USD
+          dau: "50K+"
+          revenue: "Minimal fees"
+          note: "Meme coin with large community, Elon Musk support"
+        - ticker: ADA-USD
+          dau: "50K+"
+          revenue: "Minimal fees"
+          note: "Academic approach, slower but methodical development"
+        - ticker: DOT-USD
+          dau: "30K+"
+          revenue: "Minimal fees"
+          note: "Parachain architecture, cross-chain focus"
+
+paper_trading:
+  initial_capital: 100000
+  max_position_pct: 10
+  slippage_pct: 0.5
+  commission_per_contract_us: 0.65
+  commission_flat_nse: 20
+
+backtest:
+  lookback_days: 365
+  risk_free_rate_us: 0.05
+  risk_free_rate_nse: 0.07
+
+alerts:
+  channels:
+    - console
+  top_n_results: 10

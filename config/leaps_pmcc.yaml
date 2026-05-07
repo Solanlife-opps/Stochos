@@ -1,0 +1,29 @@
+screening:
+  leaps_leg:
+    delta:
+      min: 0.70
+      ideal_range: [0.75, 0.85]
+    dte:
+      min: 180
+      max: 730
+      ideal_range: [270, 540]
+  short_call_leg:
+    delta:
+      max: -0.15
+      ideal_range: [-0.30, -0.20]
+    dte:
+      min: 25
+      max: 45
+      ideal_range: [30, 40]
+    premium_yield_pct:
+      min: 0.5
+      ideal_min: 1.0
+
+exit_rules:
+  short_leg:
+    profit_target_pct: 50
+    stop_loss_pct: 200
+    roll_at_dte: 21
+  leaps_leg:
+    close_at_dte: 90
+    roll_at_dte: 120

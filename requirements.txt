@@ -1,0 +1,13 @@
+yfinance>=0.2.30
+pandas>=2.0
+numpy>=1.24
+pydantic>=2.0
+pydantic-settings>=2.0
+pyyaml>=6.0
+rich>=13.0
+requests>=2.31
+scipy>=1.11
+python-dotenv>=1.0
+click>=8.1
+fastapi>=0.100
+uvicorn>=0.23

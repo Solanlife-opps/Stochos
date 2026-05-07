@@ -1,0 +1,97 @@
+{
+  "cash": 105374.99000000002,
+  "positions": [
+    {
+      "orders": [
+        {
+          "ticker": "NVDA",
+          "option_type": "call",
+          "strike": 220.0,
+          "expiry": "2026-06-12",
+          "side": "sell",
+          "quantity": 1,
+          "limit_price": 7.17395
+        }
+      ],
+      "entry_date": "2026-05-07",
+      "entry_price": 7.17395,
+      "underlying_price_at_entry": 207.8300018310547,
+      "strategy_type": "covered_call",
+      "status": "open"
+    },
+    {
+      "orders": [
+        {
+          "ticker": "GOOGL",
+          "option_type": "call",
+          "strike": 420.0,
+          "expiry": "2026-06-12",
+          "side": "sell",
+          "quantity": 1,
+          "limit_price": 7.761
+        }
+      ],
+      "entry_date": "2026-05-07",
+      "entry_price": 7.761,
+      "underlying_price_at_entry": 398.0400085449219,
+      "strategy_type": "covered_call",
+      "status": "open"
+    },
+    {
+      "orders": [
+        {
+          "ticker": "GOOGL",
+          "option_type": "call",
+          "strike": 410.0,
+          "expiry": "2026-06-12",
+          "side": "sell",
+          "quantity": 1,
+          "limit_price": 10.87535
+        }
+      ],
+      "entry_date": "2026-05-07",
+      "entry_price": 10.87535,
+      "underlying_price_at_entry": 398.0400085449219,
+      "strategy_type": "covered_call",
+      "status": "open"
+    },
+    {
+      "orders": [
+        {
+          "ticker": "GOOGL",
+          "option_type": "call",
+          "strike": 405.0,
+          "expiry": "2026-06-12",
+          "side": "sell",
+          "quantity": 1,
+          "limit_price": 12.5171
+        }
+      ],
+      "entry_date": "2026-05-07",
+      "entry_price": 12.5171,
+      "underlying_price_at_entry": 398.0400085449219,
+      "strategy_type": "covered_call",
+      "status": "open"
+    },
+    {
+      "orders": [
+        {
+          "ticker": "GOOGL",
+          "option_type": "call",
+          "strike": 400.0,
+          "expiry": "2026-06-12",
+          "side": "sell",
+          "quantity": 1,
+          "limit_price": 15.4225
+        }
+      ],
+      "entry_date": "2026-05-07",
+      "entry_price": 15.4225,
+      "underlying_price_at_entry": 398.0400085449219,
+      "strategy_type": "covered_call",
+      "status": "open"
+    }
+  ],
+  "trades": [],
+  "updated": "2026-05-07T15:24:14.665560"
+}
