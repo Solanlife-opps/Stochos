@@ -56,7 +56,9 @@ def detect_support_resistance(prices: pd.Series, window: int = 20, num_levels: i
     if not levels:
         return {"support": [], "resistance": []}
 
-    clustered = _cluster_levels(levels, tolerance_pct=1.5)
+    support_raw = [l for l in levels if l["type"] == "support"]
+    resist_raw = [l for l in levels if l["type"] == "resistance"]
+    clustered = _cluster_levels(support_raw, tolerance_pct=1.5) + _cluster_levels(resist_raw, tolerance_pct=1.5)
 
     for level in clustered:
         touches = sum(1 for v in values if abs(v - level["price"]) / level["price"] < 0.01)

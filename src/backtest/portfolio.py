@@ -60,6 +60,7 @@ class Portfolio:
                 "avg_pnl": 0,
                 "max_drawdown": 0,
                 "return_pct": 0,
+                "total_return": 0,
             }
 
         pnls = [t.pnl for t in trades]
@@ -75,6 +76,7 @@ class Portfolio:
             dd = (peak - val) / peak * 100 if peak > 0 else 0
             max_dd = max(max_dd, dd)
 
+        return_pct = (self.state.cash - self._initial_capital) / self._initial_capital * 100
         return {
             "total_trades": len(trades),
             "total_pnl": sum(pnls),
@@ -83,6 +85,7 @@ class Portfolio:
             "avg_win": np.mean(wins) if wins else 0,
             "avg_loss": np.mean(losses) if losses else 0,
             "max_drawdown": max_dd,
-            "return_pct": (self.state.cash - self._initial_capital) / self._initial_capital * 100,
+            "return_pct": return_pct,
+            "total_return": return_pct,  # alias for frontend
             "avg_holding_days": np.mean([t.holding_days for t in trades]) if trades else 0,
         }

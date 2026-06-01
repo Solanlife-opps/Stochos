@@ -14,7 +14,7 @@ class DataProvider(ABC):
         ...
 
     @abstractmethod
-    def get_option_chain(self, ticker: str, expiry: date | None = None) -> list[OptionContract]:
+    def get_option_chain(self, ticker: str, expiry: date | None = None, min_dte: int = 0, max_dte: int = 9999) -> list[OptionContract]:
         ...
 
     @abstractmethod

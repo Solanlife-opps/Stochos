@@ -12,6 +12,16 @@ class UnderlyingAsset(BaseModel):
     market: Market
     current_price: float
     sector: str = ""
+    market_cap: float = 0.0
+    avg_volume: int = 0
+    beta: float = 0.0
+    fifty_day_ma: float = 0.0
+    two_hundred_day_ma: float = 0.0
+    fifty_two_week_high: float = 0.0
+    fifty_two_week_low: float = 0.0
+    next_earnings_date: date | None = None
+    ex_dividend_date: date | None = None
+    dividend_yield: float = 0.0
 
 
 class OptionContract(BaseModel):

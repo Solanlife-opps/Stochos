@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY config/ config/
 COPY src/ src/
 COPY frontend/dist/ frontend/dist/
+COPY backtest_results.json backtest_results.json
 
 EXPOSE 8080
 

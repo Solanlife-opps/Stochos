@@ -11,6 +11,11 @@ def pre_filter(options: list[OptionContract], config: dict) -> list[OptionContra
     min_oi = cfg.get("liquidity", {}).get("min_open_interest", 50)
     min_vol = cfg.get("liquidity", {}).get("min_volume", 10)
 
+    # OTM bounds — fast reject options way too close or way too far
+    otm_cfg = cfg.get("otm_buffer", {})
+    min_otm_pct = otm_cfg.get("min_pct", 2.0)
+    max_otm_pct = otm_cfg.get("max_pct", 15.0)
+
     filtered = []
     for opt in options:
         if opt.option_type != OptionType.CALL:
@@ -23,6 +28,10 @@ def pre_filter(options: list[OptionContract], config: dict) -> list[OptionContra
         if opt.mid_price <= 0:
             continue
         if opt.strike <= opt.underlying.current_price:
+            continue
+        # Fast OTM filter — skip options clearly outside range
+        otm = opt.otm_pct
+        if otm < min_otm_pct * 0.5 or otm > max_otm_pct * 1.5:
             continue
         filtered.append(opt)
 

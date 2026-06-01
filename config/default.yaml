@@ -2,66 +2,64 @@ screening:
   iv_rank:
     min: 30
     ideal_min: 50
-    weight: 0.30
+    weight: 0.20
   delta:
     max: -0.10
     ideal_range: [-0.30, -0.15]
-    weight: 0.20
+    weight: 0.12
   premium_yield_pct:
     min: 0.5
     ideal_min: 1.5
-    weight: 0.25
+    weight: 0.18
   dte:
     min: 20
     max: 50
     ideal_range: [30, 45]
-    weight: 0.10
+    weight: 0.08
   liquidity:
     min_open_interest: 50
     min_volume: 10
-    max_bid_ask_spread_pct: 15.0
-    weight: 0.15
+    max_bid_ask_spread_pct: 10.0
+    weight: 0.10
+  # --- New criteria (best practices from professional covered call writing) ---
+  earnings:
+    buffer_days: 14            # Never sell calls within 14 days of earnings
+    weight: 0.12
+  dividend:
+    weight: 0.05               # Penalise when ex-div falls inside expiry window
+  trend:
+    require_above_50ma: true   # Only sell calls on bullish/neutral stocks
+    weight: 0.08
+  otm_buffer:
+    min_pct: 2.0               # Too close = near-certain assignment
+    max_pct: 15.0              # Too far = premium not worth it
+    ideal_range: [5.0, 10.0]   # Sweet spot for balanced income + upside
+    weight: 0.07
 
 watchlists:
   us:
-    # AI & Machine Learning
+    # Big Tech & AI (highest options volume)
     - NVDA
-    - AMD
+    - AAPL
     - MSFT
+    - AMZN
     - GOOGL
     - META
-    - PLTR
-    - SNOW
-    - SMCI
-    - AVGO
-    # Big Tech
-    - AAPL
-    - AMZN
     - TSLA
-    - CRM
+    - AMD
+    - AVGO
+    # High-volume growth
     - NFLX
-    - ORCL
-    - ADBE
+    - CRM
     - UBER
+    - PLTR
+    - ADBE
+    - ORCL
     # Semiconductors
-    - ARM
-    - MRVL
     - QCOM
     - MU
-    - TSM
     - INTC
-    # Space & Defense
-    - RKLB
-    - LMT
-    - RTX
-    - LUNR
-    - ASTS
-    # Biotech / Robotics
-    - ISRG
-    - IONQ
-    # Consumer
-    - CL
-    # ETFs
+    # ETFs (most liquid)
     - SPY
     - QQQ
     - IWM

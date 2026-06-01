@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { TrendingUp, AlertCircle } from 'lucide-react'
+import { AlertCircle, Sparkles, Target, BookOpen, GraduationCap } from 'lucide-react'
 import { useAuth } from '../AuthContext'
+import StochosLogo from '../components/StochosLogo'
 
 export default function Login() {
   const { loginWithGoogle } = useAuth()
@@ -13,13 +14,17 @@ export default function Login() {
     try {
       await loginWithGoogle()
     } catch (err) {
-      if (err.code === 'auth/popup-closed-by-user') return
-      if (err.code === 'auth/cancelled-popup-request') return
-      if (err.code === 'auth/popup-blocked') return
+      if (err.code === 'auth/popup-closed-by-user' ||
+          err.code === 'auth/cancelled-popup-request' ||
+          err.code === 'auth/popup-blocked') {
+        setLoading(false)
+        return
+      }
       console.error('Login failed:', err)
       setError('Login failed. Please try again.')
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   return (
@@ -27,11 +32,16 @@ export default function Login() {
       <div className="login-card">
         <div className="login-logo">
           <div className="login-logo-icon">
-            <TrendingUp size={28} />
+            <StochosLogo size={32} color="white" accentColor="#fbbf24" />
           </div>
-          <h1>TradeBot</h1>
-          <p className="login-tagline">Smart options signals for consistent monthly income</p>
+          <h1 className="brand-wordmark">Stochos</h1>
+          <p className="login-tagline">Trade with intent.</p>
         </div>
+
+        <p className="login-hero-line">
+          Your AI trading coach. A morning brief, a clear plan for every trade,
+          and a journal that learns from every outcome.
+        </p>
 
         {error && (
           <div className="login-error">
@@ -52,30 +62,39 @@ export default function Login() {
 
         <div className="login-features">
           <div className="login-feature">
-            <span className="login-feature-icon">📊</span>
+            <span className="login-feature-icon"><Sparkles size={16} /></span>
             <div>
-              <strong>Real-time signals</strong>
-              <span>Scan US & NSE markets for the best call selling opportunities</span>
+              <strong>AI Morning Brief</strong>
+              <span>Two paragraphs every morning — what the market's doing and which one trade to focus on.</span>
             </div>
           </div>
           <div className="login-feature">
-            <span className="login-feature-icon">🪙</span>
+            <span className="login-feature-icon"><Target size={16} /></span>
             <div>
-              <strong>Crypto analysis</strong>
-              <span>Buy/sell signals ranked by real usage, not hype</span>
+              <strong>Structured Trade Plans</strong>
+              <span>Every idea comes with entry zone, stop, two targets, and exact share count for your capital.</span>
             </div>
           </div>
           <div className="login-feature">
-            <span className="login-feature-icon">📈</span>
+            <span className="login-feature-icon"><BookOpen size={16} /></span>
             <div>
-              <strong>Backtest strategies</strong>
-              <span>See how your strategy would have performed historically</span>
+              <strong>Smart Journal</strong>
+              <span>Live P&L, equity curve, and performance by strategy — synced across devices.</span>
+            </div>
+          </div>
+          <div className="login-feature">
+            <span className="login-feature-icon"><GraduationCap size={16} /></span>
+            <div>
+              <strong>A Coach That Learns</strong>
+              <span>Every closed trade gets a personalized AI lesson. Tomorrow's brief gets smarter.</span>
             </div>
           </div>
         </div>
 
         <p className="login-footer">
-          By signing in, you agree to our Terms of Service
+          Analysis and education only. Not financial advice.
+          <br />
+          By signing in, you agree to our Terms of Service.
         </p>
       </div>
     </div>

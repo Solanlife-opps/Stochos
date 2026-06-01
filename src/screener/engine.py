@@ -32,8 +32,11 @@ class ScreenerEngine:
     ) -> list[ScreeningResult]:
         logger.info("Screening %s for %s", ticker, strategy.value)
 
+        dte_cfg = self.config.get("screening", {}).get("dte", {})
+        min_dte = dte_cfg.get("min", 0)
+        max_dte = dte_cfg.get("max", 9999)
         try:
-            options = self.provider.get_option_chain(ticker, expiry)
+            options = self.provider.get_option_chain(ticker, expiry, min_dte=min_dte, max_dte=max_dte)
         except Exception as e:
             logger.warning("Failed to get option chain for %s: %s", ticker, e)
             return []
@@ -84,6 +87,8 @@ class ScreenerEngine:
         market: Market,
         strategy: StrategyType,
     ) -> list[ScreeningResult]:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
         watchlists = self.config.get("watchlists", {})
         tickers = watchlists.get(market.value, [])
 
@@ -92,9 +97,17 @@ class ScreenerEngine:
             return []
 
         all_results = []
-        for ticker in tickers:
-            results = self.screen_ticker(ticker, strategy)
-            all_results.extend(results)
+
+        def _scan_one(t):
+            return self.screen_ticker(t, strategy)
+
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            futures = {pool.submit(_scan_one, t): t for t in tickers}
+            for future in as_completed(futures):
+                try:
+                    all_results.extend(future.result())
+                except Exception:
+                    logger.exception("Ticker %s failed", futures[future])
 
         all_results.sort(key=lambda r: r.composite_score, reverse=True)
         top_n = self.config.get("alerts", {}).get("top_n_results", 10)

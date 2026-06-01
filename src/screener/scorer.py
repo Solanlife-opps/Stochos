@@ -7,11 +7,15 @@ from src.core.models import CriterionResult
 def compute_composite_score(results: list[CriterionResult], config: dict) -> float:
     cfg = config.get("screening", {})
     weights = {
-        "IV Rank": cfg.get("iv_rank", {}).get("weight", 0.30),
-        "Delta": cfg.get("delta", {}).get("weight", 0.20),
-        "Premium Yield": cfg.get("premium_yield_pct", {}).get("weight", 0.25),
-        "DTE": cfg.get("dte", {}).get("weight", 0.10),
-        "Liquidity": cfg.get("liquidity", {}).get("weight", 0.15),
+        "IV Rank": cfg.get("iv_rank", {}).get("weight", 0.20),
+        "Delta": cfg.get("delta", {}).get("weight", 0.12),
+        "Premium Yield": cfg.get("premium_yield_pct", {}).get("weight", 0.18),
+        "DTE": cfg.get("dte", {}).get("weight", 0.08),
+        "Liquidity": cfg.get("liquidity", {}).get("weight", 0.10),
+        "Earnings Safety": cfg.get("earnings", {}).get("weight", 0.12),
+        "Dividend Safety": cfg.get("dividend", {}).get("weight", 0.05),
+        "Trend": cfg.get("trend", {}).get("weight", 0.08),
+        "OTM Buffer": cfg.get("otm_buffer", {}).get("weight", 0.07),
     }
 
     total_weight = 0.0

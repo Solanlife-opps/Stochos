@@ -9,9 +9,19 @@ screening:
   premium_yield_pct:
     min: 0.8
     ideal_min: 1.5
+  otm_buffer:
+    min_pct: 3.0
+    max_pct: 12.0
+    ideal_range: [5.0, 10.0]
+  earnings:
+    buffer_days: 14
+  trend:
+    require_above_50ma: true
 
 exit_rules:
-  profit_target_pct: 50
-  stop_loss_pct: 200
-  roll_at_dte: 21
-  close_at_dte: 5
+  profit_target_pct: 50       # Close at 50% of max profit
+  stop_loss_pct: 200          # Close if loss hits 2x premium received
+  roll_at_dte: 21             # Consider rolling with 21 DTE left
+  close_at_dte: 5             # Close position at 5 DTE
+  buyback_20_10: true         # 20/10 rule: buy back at 20% in first half, 10% in second half
+  max_rolls: 2                # Never roll more than 2 times — take the loss
